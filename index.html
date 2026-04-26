@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Kuiz Arab Tahun 3 - Ustaz Ameer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #059669;
+            --secondary: #10b981;
+            --accent: #facc15;
+            --bg: #f0fdf4;
+            --wa-green: #25d366;
+        }
+
+        body { 
+            background-color: var(--bg); 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            padding-bottom: env(safe-area-inset-bottom);
+            color: #1e293b; 
+            min-height: 100vh; 
+            position: relative; 
+            overflow-x: hidden; 
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .hidden { display: none !important; }
+        .arabic-text { font-family: 'Amiri', serif; line-height: 1.8; }
+        
+        button { 
+            touch-action: manipulation; 
+            cursor: pointer; 
+            border: none; 
+            transition: all 0.2s; 
+            border-radius: 18px;
+            font-family: inherit;
+        }
+        button:active { transform: scale(0.96); opacity: 0.9; }
+
+        header { 
+            background: var(--primary); 
+            color: white; 
+            padding: 25px 20px; 
+            text-align: center; 
+            border-radius: 0 0 35px 35px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            position: sticky; 
+            top: 0; 
+            z-index: 100; 
+        }
+        
+        .container { max-width: 600px; margin: 0 auto; padding-bottom: 40px; }
+
+        .card { 
+            background: white; 
+            margin: 20px; 
+            padding: 30px 20px; 
+            border-radius: 28px; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06); 
+            border: 4px solid #bbf7d0; 
+            text-align: center; 
+            position: relative; 
+        }
+        
+        .btn-mula { 
+            background: var(--accent); 
+            color: #713f12; 
+            padding: 20px; 
+            width: 100%; 
+            font-weight: bold; 
+            font-size: 1.4rem; 
+            box-shadow: 0 5px 0 #ca8a04; 
+            margin-top: 15px; 
+        }
+
+        .opt-btn { 
+            background: white; 
+            border: 2px solid #e2e8f0; 
+            width: 100%; 
+            padding: 18px; 
+            margin-bottom: 15px; 
+            border-radius: 22px; 
+            display: flex; 
+            align-items: center; 
+            text-align: right; 
+        }
+
+        .huruf-bulat { 
+            background: #f1f5f9; 
+            color: #475569; 
+            width: 50px; 
+            height: 50px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 1.6rem; 
+            flex-shrink: 0; 
+            margin-left: 18px; 
+            font-weight: bold; 
+            border: 2px solid #e2e8f0; 
+        }
+
+        .teks-jawapan { font-size: 1.7rem; font-weight: bold; color: #0f172a; width: 100%; }
+        
+        .nav-container { display: flex; justify-content: space-between; padding: 0 20px; margin-top: 20px; gap: 15px; }
+        .btn-nav { flex: 1; padding: 16px; font-weight: bold; color: white; border-radius: 20px; font-size: 1.1rem; }
+        .btn-prev { background: #94a3b8; box-shadow: 0 5px 0 #64748b; }
+        .btn-next { background: var(--secondary); box-shadow: 0 5px 0 #059669; }
+        .disabled-btn { background: #cbd5e1 !important; box-shadow: 0 5px 0 #94a3b8 !important; opacity: 0.6; pointer-events: none; }
+        
+        .exp-box { background: #f0f9ff; border: 2px solid #bae6fd; padding: 20px; border-radius: 25px; margin: 20px; text-align: left; }
+        .input-field { width: 100%; padding: 16px; border-radius: 18px; border: 2px solid #cbd5e1; font-size: 1.2rem; box-sizing: border-box; margin-bottom: 18px; text-align: center; }
+        
+        .highlight-digit { 
+            background-color: #fef08a; 
+            color: #166534; 
+            padding: 2px 15px; 
+            border-radius: 12px; 
+            font-weight: bold; 
+            display: inline-block; 
+            margin: 0 5px; 
+            border: 2px solid #facc15; 
+            font-size: 1.3em; 
+        }
+
+        .watermark { position: fixed; bottom: 10px; right: 15px; font-size: 0.75rem; color: #94a3b8; pointer-events: none; opacity: 0.8; z-index: 1000; font-weight: bold; }
+
+        .btn-whatsapp { 
+            background: var(--wa-green); 
+            color: white; 
+            padding: 22px; 
+            width: 100%; 
+            font-weight: bold; 
+            font-size: 1.25rem; 
+            box-shadow: 0 6px 0 #128c7e; 
+            margin-top: 25px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 12px;
+        }
+
+        .btn-print {
+            background: #334155;
+            color: white;
+            padding: 15px;
+            width: 100%;
+            font-weight: bold;
+            font-size: 1rem;
+            box-shadow: 0 5px 0 #1e293b;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        #feedback-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 2000; backdrop-filter: blur(5px); }
+        .feedback-content { background: white; padding: 40px; border-radius: 35px; text-align: center; width: 85%; max-width: 320px; }
+
+        @media print {
+            header, .nav-container, .footer-info, .watermark, button, #screen-start, #feedback-overlay { display: none !important; }
+            .card { border: 2px solid #eee; box-shadow: none; margin: 0; padding: 40px; width: 100%; }
+            #screen-result { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="watermark">Hak Milik Ustaz Ameer</div>
+
+    <header>
+        <h1 class="arabic-text" style="font-size: 2.3rem; font-weight: bold; margin: 0;">الْأَعْدَادُ وَالْأَرْقَامُ (٢٠٠-٣٠٠)</h1>
+        <div id="info-bar" class="hidden" style="margin-top: 15px; background: rgba(255,255,255,0.25); padding: 10px 20px; border-radius: 15px; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+            <span id="level-badge" style="background: white; color: var(--primary); padding: 4px 12px; border-radius: 8px;">Tahap</span>
+            <span style="color:white; font-size:1.1rem;">Soalan <span id="q-count">1</span>/15</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Screen Mula -->
+        <div id="screen-start" class="card">
+            <div style="font-size: 6rem; margin-bottom: 15px;">📖</div>
+            <h2 style="font-size: 2rem; font-weight: bold; margin: 0;">Jom Uji Hafalan!</h2>
+            <p style="color:var(--primary); font-weight:bold; font-size:1.2rem; margin: 15px 0;">Disediakan oleh:<br>Ustaz Ameer (SRA Kampung Pasir Baru)</p>
+            
+            <div style="margin-top: 25px;">
+                <input type="text" id="user-name" class="input-field" placeholder="Nama Penuh Murid">
+                <input type="text" id="user-class" class="input-field" placeholder="Kelas (Cth: 3 Cemerlang)">
+                <div id="input-error" class="hidden" style="color:#dc2626; font-size:1rem; margin-bottom:20px; font-weight:bold; background: #fee2e2; padding: 10px; border-radius: 12px;">Sila isi nama dan kelas murid!</div>
+                <button id="btn-start" class="btn-mula">MULA KUIZ SEKARANG</button>
+            </div>
+        </div>
+
+        <!-- Screen Kuiz -->
+        <div id="screen-quiz" class="hidden">
+            <div class="card"><div id="question-content"></div></div>
+            <div id="options-container" style="padding: 0 20px;" dir="rtl"></div>
+            <div id="explanation-box" class="exp-box hidden"></div>
+            <div class="nav-container">
+                <button id="btn-prev" class="btn-nav btn-prev">السابق<br>Sebelum</button>
+                <button id="btn-next" class="btn-nav btn-next disabled-btn">التالي<br>Seterusnya</button>
+            </div>
+        </div>
+
+        <!-- Screen Keputusan -->
+        <div id="screen-result" class="hidden card">
+            <div id="result-icon" style="font-size: 6rem; margin-bottom: 15px;">🏆</div>
+            <h3 id="display-name" style="margin:0; text-transform:uppercase; font-size:1.6rem; color: #0f172a;"></h3>
+            <p id="display-info" style="margin:8px 0; font-weight:bold; color:#64748b; font-size:1.1rem;"></p>
+            <h2 id="result-arab" class="arabic-text" style="font-size: 3.5rem; margin: 15px 0;"></h2>
+            
+            <div style="padding: 25px; background: #f8fafc; border-radius: 20px; margin: 20px 0; border: 3px dashed var(--primary);">
+                <p style="margin:0; font-size:1rem; color:#64748b; font-weight: bold;">MARKAH ANDA:</p>
+                <h1 id="final-score" style="font-size: 5rem; margin: 5px 0; color:var(--primary);"></h1>
+                <p style="margin:0; font-weight:bold; color:#059669; font-size: 1.2rem;">SOALAN BETUL</p>
+            </div>
+
+            <button id="btn-whatsapp" class="btn-whatsapp">📲 HANTAR KE USTAZ AMEER</button>
+            <button id="btn-print" class="btn-print">💾 SIMPAN / CETAK PDF</button>
+            <button id="btn-restart" class="btn-mula" style="margin-top:25px; background:#94a3b8; box-shadow:0 5px 0 #64748b; color:white;">MAIN SEMULA</button>
+        </div>
+    </main>
+
+    <div id="feedback-overlay">
+        <div class="feedback-content">
+            <div id="feedback-icon" style="font-size: 7rem;"></div>
+            <h2 id="feedback-text" class="arabic-text" style="font-size: 3.5rem; margin: 0;"></h2>
+        </div>
+    </div>
+
+    <script>
+        const NO_TELEFON_USTAZ = "601135546441"; 
+
+        const questionPool = [
+            // SENANG (6 soalan)
+            { lvl: "Senang", type: "v-to-w", emoji: "🚲", val: "٢٠٦", qText: "كَمْ سِعْرُ الدَّرَّاجَةِ؟", opts: ["مِائَتَانِ وَسِتَّةٌ", "مِائَتَانِ وَسِتُّونَ", "مِائَتَانِ وَعَشَرَةٌ"], correct: "مِائَتَانِ وَسِتَّةٌ", exp: "٢٠٦:Dua ratus enam" },
+            { lvl: "Senang", type: "v-to-w", emoji: "🎒", val: "٢١٥", qText: "كَمْ سِعْرُ الْحَقِيبَةِ؟", opts: ["مِائَتَانِ وَخَمْسَةَ عَشَرَ", "مِائَتَانِ وَخَمْسَةٌ", "مِائَتَانِ وَخَمْسُونَ"], correct: "مِائَتَانِ وَخَمْسَةَ عَشَرَ", exp: "٢١٥:Dua ratus lima belas" },
+            { lvl: "Senang", type: "d-to-w", val: "٢٠٠", qText: "مَا هُوَ هَذَا الرَّقْمُ؟ <span class='highlight-digit'>٢٠٠</span>", opts: ["مِائَتَانِ", "مِائَةٌ", "ثَلَاثُمِائَةٍ"], correct: "مِائَتَانِ", exp: "٢٠٠:Dua ratus" },
+            { lvl: "Senang", type: "w-to-d", val: "مِائَتَانِ وَعَشَرَةٌ", qText: "أَيُّ رَقْمٍ هُوَ:", opts: ["٢١٠", "٢٠١", "٢٢٠"], correct: "٢١٠", exp: "٢١٠:Dua ratus sepuluh" },
+            { lvl: "Senang", type: "d-to-w", val: "٣٠٠", qText: "مَا هُوَ هَذَا الرَّقْمُ؟ <span class='highlight-digit'>٣٠٠</span>", opts: ["ثَلَاثُمِائَةٍ", "مِائَتَانِ", "مِائَةٌ"], correct: "ثَلَاثُمِائَةٍ", exp: "٣٠٠:Tiga ratus" },
+            { lvl: "Senang", type: "w-to-d", val: "مِائَتَانِ وَوَاحِدٌ", qText: "أَيُّ رَقْمٍ هُوَ:", opts: ["٢٠١", "٢١٠", "١٠٢"], correct: "٢٠١", exp: "٢٠١:Dua ratus satu" },
+
+            // SEDERHANA (6 soalan)
+            { lvl: "Sederhana", type: "v-to-w", emoji: "👞", val: "٢١٧", qText: "كَمْ سِعْرُ الْحِذَاءِ؟", opts: ["مِائَتَانِ وَسَبْعَةَ عَشَرَ", "مِائَتَانِ وَسَبْعَةٌ", "مِائَتَانِ وَسَبْعُونَ"], correct: "مِائَتَانِ وَسَبْعَةَ عَشَرَ", exp: "٢١٧:Dua ratus tujuh belas" },
+            { lvl: "Sederhana", type: "d-to-w", val: "٢٢٢", qText: "مَا هُوَ هَذَا الرَّقْمُ؟ <span class='highlight-digit'>٢٢٢</span>", opts: ["مِائَتَانِ وَاثْنَانِ وَعِشْرُونَ", "مِائَتَانِ وَاثْنَا عَشَرَ", "مِائَتَانِ وَاثْنَانِ"], correct: "مِائَتَانِ وَاثْنَانِ وَعِشْرُونَ", exp: "٢٢٢:Dua ratus dua puluh dua" },
+            { lvl: "Sederhana", type: "v-to-w", emoji: "📦", val: "٢٤٥", qText: "كَمْ سِعْرُ الصُّنْدُوقِ؟", opts: ["مِائَتَانِ وَخَمْسَةٌ وَأَرْبَعُونَ", "مِائَتَانِ وَأَرْبَعَةٌ وَخَمْسُونَ", "مِائَتَانِ وَأَرْبَعُونَ"], correct: "مِائَتَانِ وَخَمْسَةٌ وَأَرْبَعُونَ", exp: "٢٤٥:Dua ratus empat puluh lima" },
+            { lvl: "Sederhana", type: "w-to-d", val: "مِائَتَانِ وَخَمْسُونَ", qText: "أَيُّ رَقْمٍ هُوَ:", opts: ["٢٥٠", "٢٠٥", "٢١٥"], correct: "٢٥٠", exp: "٢٥٠:Dua ratus lima puluh" },
+            { lvl: "Sederhana", type: "d-to-w", val: "٢٣٠", qText: "مَا هُوَ هَذَا الرَّقْمُ؟ <span class='highlight-digit'>٢٣٠</span>", opts: ["مِائَتَانِ وَثَلَاثُونَ", "مِائَتَانِ وَثَلَاثَةٌ", "مِائَتَانِ وَثَلَاثَةَ عَشَرَ"], correct: "مِائَتَانِ وَثَلَاثُونَ", exp: "٢٣٠:Dua ratus tiga puluh" },
+            { lvl: "Sederhana", type: "w-to-d", val: "مِائَتَانِ وَعِشْرُونَ", qText: "أَيُّ رَقْمٍ هُوَ:", opts: ["٢٢٠", "٢٠٢", "٢١٢"], correct: "٢٢٠", exp: "٢٢٠:Dua ratus dua puluh" },
+
+            // SUKAR (6 soalan)
+            { lvl: "Sukar", type: "d-to-w", val: "٢٩٩", qText: "يَذْهَبُ <span class='highlight-digit'>٢٩٩</span> تِلْمِيذًا إِلَى الْمَدْرَسَةِ. مَا هُوَ الرَّقْمُ بِالْكَلِمَاتِ؟", opts: ["مِائَتَانِ وَتِسْعَةٌ وَتِسْعُونَ", "مِائَتَانِ وَتِسْعَةٌ", "تِسْعَةٌ وَتِسْعُونَ"], correct: "مِائَتَانِ وَتِسْعَةٌ وَتِسْعُونَ", exp: "٢٩٩:Dua ratus sembilan puluh sembilan" },
+            { lvl: "Sukar", type: "w-to-d", val: "مِائَتَانِ وَاثْنَا عَشَرَ", qText: "أَيُّ رَقْمٍ هُوَ:", opts: ["٢١٢", "٢٢١", "٢٠٢"], correct: "٢١٢", exp: "٢١٢:Dua ratus dua belas" },
+            { lvl: "Sukar", type: "d-to-w", val: "٢٦٣", qText: "كَمْ عَدَدُ الْمُصَلِّينَ إِذَا كَانُوا <span class='highlight-digit'>٢٦٣</span>؟", opts: ["مِائَتَانِ وَثَلَاثَةٌ وَسِتُّونَ", "مِائَتَانِ وَسِتَّةٌ وَثَلَاثُونَ", "مِائَتَانِ وَسِتُّونَ"], correct: "مِائَتَانِ وَثَلَاثَةٌ وَسِتُّونَ", exp: "٢٦٣:Dua ratus enam puluh tiga" },
+            { lvl: "Sukar", type: "d-to-w", val: "٢٧٥", qText: "يُصَلِّي <span class='highlight-digit'>٢٧٥</span> شَخْصًا فِي الْمَسْجِدِ. مَا هُوَ الرَّقْمُ بِالْكَلِمَاتِ؟", opts: ["مِائَتَانِ وَخَمْسَةٌ وَسَبْعُونَ", "مِائَتَانِ وَسَبْعَةٌ وَخَمْسُونَ", "مِائَتَانِ وَخَمْسُونَ"], correct: "مِائَتَانِ وَخَمْسَةٌ وَسَبْعُونَ", exp: "٢٧٥:Dua ratus tujuh puluh lima" },
+            { lvl: "Sukar", type: "w-to-d", val: "مِائَتَانِ وَسَبْعَةٌ وَثَمَانُونَ", qText: "أَيُّ رَقْمٍ هُوَ:", opts: ["٢٨٧", "٢٧٨", "٢٩٧"], correct: "٢٨٧", exp: "٢٨٧:Dua ratus lapan puluh tujuh" },
+            { lvl: "Sukar", type: "d-to-w", val: "٢٨٨", qText: "مَا هُوَ هَذَا الرَّقْمُ؟ <span class='highlight-digit'>٢٨٨</span>", opts: ["مِائَتَانِ وَثَمَانِيَةٌ وَثَمَانُونَ", "مِائَتَانِ وَثَمَانِيَةٌ", "مِائَتَانِ وَثَمَانُونَ"], correct: "مِائَتَانِ وَثَمَانِيَةٌ وَثَمَانُونَ", exp: "٢٨٨:Dua ratus lapan puluh lapan" }
+        ];
+
+        let questions = [], currentIdx = 0, userAnswers = [], score = 0, pName = "", pClass = "";
+
+        const shuffle = (array) => {
+            let cur = array.length, ran;
+            while (cur != 0) {
+                ran = Math.floor(Math.random() * cur); cur--;
+                [array[cur], array[ran]] = [array[ran], array[cur]];
+            }
+            return array;
+        };
+
+        const loadQ = () => {
+            const q = questions[currentIdx];
+            document.getElementById('q-count').innerText = currentIdx + 1;
+            const badge = document.getElementById('level-badge');
+            badge.innerText = q.lvl;
+            badge.style.background = q.lvl === "Senang" ? "#4ade80" : (q.lvl === "Sederhana" ? "#facc15" : "#f87171");
+            badge.style.color = q.lvl === "Sederhana" ? "#713f12" : "white";
+            
+            const content = document.getElementById('question-content');
+            content.innerHTML = `<div class="arabic-text" style="font-size:1.8rem; margin-bottom:10px;">${q.qText}</div>`;
+            if (q.type === "v-to-w") content.innerHTML += `<div style="font-size:3.5rem; margin:15px 0;"> <span class="highlight-digit" style="font-size:3rem; font-family:serif;">${q.val}</span></div>`;
+            else if (q.type === "w-to-d") content.innerHTML += `<div class="arabic-text" style="font-size:2.5rem; color:var(--primary); font-weight:bold; margin: 10px 0;">${q.val}</div>`;
+            
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            q.shuffledOpts.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerHTML = `<span class="huruf-bulat">${['أ','ب','ج'][i]}</span><span class="arabic-text teks-jawapan">${opt}</span>`;
+                if (userAnswers[currentIdx] === null) {
+                    btn.onclick = () => check(opt);
+                } else {
+                    btn.style.cursor = 'default';
+                    if (opt === q.correct) { btn.style.borderColor = "#10b981"; btn.style.background = "#d1fae5"; }
+                    else if (opt === userAnswers[currentIdx]) { btn.style.borderColor = "#ef4444"; btn.style.background = "#fee2e2"; }
+                }
+                container.appendChild(btn);
+            });
+            
+            const expBox = document.getElementById('explanation-box');
+            if (userAnswers[currentIdx] !== null) {
+                expBox.innerHTML = `<div style="font-weight:bold; color:#0369a1; font-size:1.1rem;">💡 Jawapan Sebenar: ${q.correct}</div>`;
+                expBox.classList.remove('hidden');
+                document.getElementById('btn-next').classList.remove('disabled-btn');
+            } else {
+                expBox.classList.add('hidden');
+                document.getElementById('btn-next').classList.add('disabled-btn');
+            }
+            document.getElementById('btn-prev').classList.toggle('disabled-btn', currentIdx === 0);
+            document.getElementById('btn-next').innerHTML = (currentIdx === questions.length - 1) ? 'TAMAT' : 'التالي<br>Seterusnya';
+        };
+
+        const check = (selected) => {
+            if (userAnswers[currentIdx] !== null) return;
+            userAnswers[currentIdx] = selected;
+            const isCorrect = (selected === questions[currentIdx].correct);
+            if (isCorrect) score++;
+            const overlay = document.getElementById('feedback-overlay');
+            overlay.style.display = 'flex';
+            document.getElementById('feedback-icon').innerText = isCorrect ? '✅' : '❌';
+            document.getElementById('feedback-text').innerText = isCorrect ? 'صَحِيح!' : 'خَطَأ!';
+            setTimeout(() => { overlay.style.display = 'none'; loadQ(); }, 850);
+        };
+
+        const showResult = () => {
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('info-bar').classList.add('hidden');
+            const screen = document.getElementById('screen-result');
+            screen.classList.remove('hidden');
+            document.getElementById('display-name').innerText = pName;
+            document.getElementById('display-info').innerText = `Kelas: ${pClass}`;
+            document.getElementById('final-score').innerText = `${score}/15`;
+            
+            const icon = document.getElementById('result-icon');
+            const txtArab = document.getElementById('result-arab');
+            
+            screen.classList.remove('res-perfect', 'res-good', 'res-fail');
+            if (score === 15) { screen.classList.add('res-perfect'); icon.innerText = "🏆"; txtArab.innerText = "مُمْتَاز!"; }
+            else if (score >= 10) { screen.classList.add('res-good'); icon.innerText = "✨"; txtArab.innerText = "جَيِّدٌ جِدًّا!"; }
+            else if (score >= 5) { screen.classList.add('res-good'); icon.innerText = "👍"; txtArab.innerText = "جَيِّدٌ!"; }
+            else { screen.classList.add('res-fail'); icon.innerText = "💪"; txtArab.innerText = "حَاوِلْ مَرَّةً أُخْرَى"; }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
+        document.getElementById('btn-start').onclick = () => {
+            pName = document.getElementById('user-name').value.trim();
+            pClass = document.getElementById('user-class').value.trim();
+            if (!pName || !pClass) { document.getElementById('input-error').classList.remove('hidden'); return; }
+            
+            // JANA TEPAT 15 SOALAN (5 Senang, 5 Sederhana, 5 Sukar)
+            const sng = shuffle(questionPool.filter(q => q.lvl === "Senang")).slice(0, 5);
+            const sed = shuffle(questionPool.filter(q => q.lvl === "Sederhana")).slice(0, 5);
+            const skr = shuffle(questionPool.filter(q => q.lvl === "Sukar")).slice(0, 5);
+            
+            questions = [...sng, ...sed, ...skr].map(q => ({ ...q, shuffledOpts: shuffle([...q.opts]) }));
+            userAnswers = new Array(questions.length).fill(null);
+            currentIdx = 0; score = 0;
+            
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            document.getElementById('info-bar').classList.remove('hidden');
+            loadQ();
+        };
+
+        document.getElementById('btn-next').onclick = () => {
+            if (currentIdx < questions.length - 1) { currentIdx++; loadQ(); } else showResult();
+        };
+        document.getElementById('btn-prev').onclick = () => { if (currentIdx > 0) { currentIdx--; loadQ(); } };
+        document.getElementById('btn-restart').onclick = () => location.reload();
+        document.getElementById('btn-whatsapp').onclick = () => {
+            const text = `Assalamu'alaikum Ustaz, saya dah siap kuiz. Nama: ${pName}, Markah: ${score}/15`;
+            window.open(`https://wa.me/${NO_TELEFON_USTAZ}?text=${encodeURIComponent(text)}`, '_blank');
+        };
+        document.getElementById('btn-print').onclick = () => window.print();
+    </script>
+</body>
+</html>
